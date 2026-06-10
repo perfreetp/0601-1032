@@ -27,10 +27,12 @@ async function exportCmd(options = {}) {
     ? options.formats.split(',')
     : ['all'];
 
+  const useSubdirs = options['separate-dirs'] !== false;
+
   const spinner = logger.progress('正在导出封面...');
 
   try {
-    const results = await exportCovers(sourcePath, projectRoot, exportTypes, options);
+    const results = await exportCovers(sourcePath, projectRoot, exportTypes, options, useSubdirs);
     spinner.succeed('导出完成');
 
     displayExportSummary(results, projectRoot);
@@ -44,11 +46,16 @@ async function exportCmd(options = {}) {
   }
 }
 
-async function exportCovers(sourcePath, projectRoot, exportTypes, options) {
+async function exportCovers(sourcePath, projectRoot, exportTypes, options, useSubdirs) {
   const results = {
-    exported: [],
-    failed: [],
-    total: 0,
+    covers: [],
+    summary: {
+      totalCovers: 0,
+      totalExports: 0,
+      successCount: 0,
+      failedCount: 0,
+      byType: {},
+    },
   };
 
   const sourceFiles = await findSourceImages(sourcePath);
@@ -58,14 +65,29 @@ async function exportCovers(sourcePath, projectRoot, exportTypes, options) {
     return results;
   }
 
+  results.summary.totalCovers = sourceFiles.length;
+
   const exportSizes = getExportSizes(exportTypes);
 
   for (const sourceFile of sourceFiles) {
     const baseName = path.basename(sourceFile, path.extname(sourceFile));
-    
+    const coverResult = {
+      name: baseName,
+      source: path.relative(projectRoot, sourceFile),
+      exports: {},
+      status: {
+        digital: false,
+        social: false,
+        print: false,
+        web: false,
+      },
+      successCount: 0,
+      failedCount: 0,
+    };
+
     for (const [sizeKey, sizeConfig] of Object.entries(exportSizes)) {
       try {
-        const outputPath = getOutputPath(sizeKey, baseName, projectRoot, sizeConfig);
+        const outputPath = getOutputPath(sizeKey, baseName, projectRoot, sizeConfig, useSubdirs);
         await fs.ensureDir(path.dirname(outputPath));
 
         const exportOptions = {
@@ -88,25 +110,54 @@ async function exportCovers(sourcePath, projectRoot, exportTypes, options) {
         }
 
         const stats = await fs.stat(outputPath);
-        results.exported.push({
-          type: sizeKey,
+        const relativePath = path.relative(projectRoot, outputPath);
+        
+        coverResult.exports[sizeKey] = {
+          success: true,
           name: sizeConfig.name,
-          input: path.relative(projectRoot, sourceFile),
-          output: path.relative(projectRoot, outputPath),
           size: `${sizeConfig.width}x${sizeConfig.height}`,
           fileSize: fileUtils.formatFileSize(stats.size),
           dpi: sizeConfig.dpi,
-        });
-        results.total++;
+          path: relativePath,
+        };
+
+        coverResult.successCount++;
+        results.summary.successCount++;
+        results.summary.totalExports++;
+
+        if (!results.summary.byType[sizeKey]) {
+          results.summary.byType[sizeKey] = { success: 0, failed: 0, total: 0 };
+        }
+        results.summary.byType[sizeKey].success++;
+        results.summary.byType[sizeKey].total++;
 
       } catch (error) {
-        results.failed.push({
-          type: sizeKey,
-          file: path.relative(projectRoot, sourceFile),
+        coverResult.exports[sizeKey] = {
+          success: false,
+          name: sizeConfig.name,
           error: error.message,
-        });
+        };
+        coverResult.failedCount++;
+        results.summary.failedCount++;
+        results.summary.totalExports++;
+
+        if (!results.summary.byType[sizeKey]) {
+          results.summary.byType[sizeKey] = { success: 0, failed: 0, total: 0 };
+        }
+        results.summary.byType[sizeKey].failed++;
+        results.summary.byType[sizeKey].total++;
       }
     }
+
+    coverResult.status.digital = coverResult.exports.digital?.success || coverResult.exports.digital?.success === false 
+      ? coverResult.exports.digital.success 
+      : (coverResult.exports.digital ? coverResult.exports.digital.success : false);
+    coverResult.status.social = (coverResult.exports.social_square?.success && coverResult.exports.social_story?.success) || 
+      (coverResult.exports.social_square?.success || coverResult.exports.social_story?.success || false);
+    coverResult.status.print = coverResult.exports.print_proof?.success || false;
+    coverResult.status.web = coverResult.exports.web?.success || coverResult.exports.thumbnail?.success || false;
+
+    results.covers.push(coverResult);
   }
 
   return results;
@@ -143,7 +194,7 @@ function getExportSizes(exportTypes) {
   return sizes;
 }
 
-function getOutputPath(sizeKey, baseName, projectRoot, sizeConfig) {
+function getOutputPath(sizeKey, baseName, projectRoot, sizeConfig, useSubdirs) {
   let subDir = '';
   
   switch (sizeKey) {
@@ -163,6 +214,10 @@ function getOutputPath(sizeKey, baseName, projectRoot, sizeConfig) {
       break;
     default:
       subDir = 'export';
+  }
+
+  if (useSubdirs) {
+    subDir = path.join(subDir, baseName);
   }
 
   const fileName = `${baseName}-${sizeKey}.jpg`;
@@ -205,39 +260,73 @@ async function exportSocialImage(sourceFile, outputPath, sizeConfig, options) {
 }
 
 function displayExportSummary(results, projectRoot) {
-  logger.section('导出结果');
+  logger.section('导出结果概览');
 
-  logger.info(`共导出 ${results.total} 个文件`);
-  logger.info(`成功: ${results.exported.length} 个`);
+  logger.info(`封面总数: ${results.summary.totalCovers}`);
+  logger.info(`导出文件总数: ${results.summary.totalExports}`);
+  logger.success(`成功: ${results.summary.successCount}`);
   
-  if (results.failed.length > 0) {
-    logger.warn(`失败: ${results.failed.length} 个`);
+  if (results.summary.failedCount > 0) {
+    logger.error(`失败: ${results.summary.failedCount}`);
   }
 
-  console.log();
-  logger.section('导出文件列表');
+  logger.section('各类型导出统计');
 
   const Table = require('cli-table3');
-  const table = new Table({
-    head: ['类型', '尺寸', '文件', '大小'],
-    colWidths: [20, 18, 40, 15],
+  const typeTable = new Table({
+    head: ['导出类型', '成功', '失败', '总计'],
+    colWidths: [25, 10, 10, 10],
   });
 
-  results.exported.forEach(item => {
-    table.push([
-      item.name,
-      item.size,
-      item.output,
-      item.fileSize,
+  Object.entries(results.summary.byType).forEach(([type, stats]) => {
+    const sizeConfig = COVER_SIZES[type];
+    typeTable.push([
+      sizeConfig?.name || type,
+      stats.success,
+      stats.failed,
+      stats.total,
     ]);
   });
 
-  console.log(table.toString());
+  console.log(typeTable.toString());
 
-  if (results.failed.length > 0) {
-    logger.section('导出失败');
-    results.failed.forEach(item => {
-      logger.error(`${item.file} - ${item.error}`);
+  if (results.covers.length > 0) {
+    logger.section('各封面导出状态');
+
+    const coverTable = new Table({
+      head: ['封面', '电子刊', '社交图', '打印校样', '网页版', '状态'],
+      colWidths: [20, 10, 10, 12, 10, 10],
+    });
+
+    results.covers.forEach(cover => {
+      const statusIcon = cover.failedCount === 0 ? '✓ 完成' : 
+                         cover.successCount > 0 ? '⚠ 部分' : '✗ 失败';
+      
+      coverTable.push([
+        cover.name.substring(0, 18),
+        formatStatus(cover.exports.digital?.success),
+        formatStatus(cover.status.social),
+        formatStatus(cover.exports.print_proof?.success),
+        formatStatus(cover.status.web),
+        statusIcon,
+      ]);
+    });
+
+    console.log(coverTable.toString());
+  }
+
+  if (results.covers.some(c => c.failedCount > 0)) {
+    logger.section('导出失败详情');
+    
+    results.covers.forEach(cover => {
+      if (cover.failedCount > 0) {
+        logger.warn(`封面: ${cover.name}`);
+        Object.entries(cover.exports).forEach(([type, result]) => {
+          if (!result.success) {
+            console.log(`    - ${result.name}: ${result.error}`);
+          }
+        });
+      }
     });
   }
 
@@ -246,19 +335,47 @@ function displayExportSummary(results, projectRoot) {
   logger.info(`所有文件已保存到: ${path.join(projectRoot, 'export')}/`);
 }
 
+function formatStatus(success) {
+  if (success === true) return '✓';
+  if (success === false) return '✗';
+  return '—';
+}
+
 async function saveExportManifest(results, projectRoot) {
   const manifest = {
     exportedAt: new Date().toISOString(),
-    totalFiles: results.total,
-    successful: results.exported.length,
-    failed: results.failed.length,
-    files: results.exported,
+    summary: results.summary,
+    covers: results.covers.map(cover => ({
+      name: cover.name,
+      source: cover.source,
+      status: cover.status,
+      successCount: cover.successCount,
+      failedCount: cover.failedCount,
+      exports: cover.exports,
+    })),
   };
 
   const outputPath = path.join(projectRoot, 'export', 'export-manifest.json');
   await fs.ensureDir(path.dirname(outputPath));
   await fs.writeJson(outputPath, manifest, { spaces: 2 });
   logger.info(`导出清单已保存到: export/export-manifest.json`);
+
+  const csvPath = path.join(projectRoot, 'export', 'export-summary.csv');
+  let csvContent = '封面,电子刊,社交方图,社交故事,打印校样,网页版,缩略图,成功数,失败数\n';
+  
+  results.covers.forEach(cover => {
+    csvContent += `"${cover.name}",`;
+    csvContent += `${cover.exports.digital?.success ? '是' : '否'},`;
+    csvContent += `${cover.exports.social_square?.success ? '是' : '否'},`;
+    csvContent += `${cover.exports.social_story?.success ? '是' : '否'},`;
+    csvContent += `${cover.exports.print_proof?.success ? '是' : '否'},`;
+    csvContent += `${cover.exports.web?.success ? '是' : '否'},`;
+    csvContent += `${cover.exports.thumbnail?.success ? '是' : '否'},`;
+    csvContent += `${cover.successCount},${cover.failedCount}\n`;
+  });
+
+  await fs.writeFile(csvPath, csvContent, 'utf8');
+  logger.info(`导出汇总 (CSV) 已保存到: export/export-summary.csv`);
 }
 
 module.exports = {

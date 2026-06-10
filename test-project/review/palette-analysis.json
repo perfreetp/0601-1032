@@ -4,33 +4,70 @@
     {
       "hex": "#E08020",
       "rgb": "rgb(224, 128, 32)",
-      "percentage": "22.07"
+      "percentage": "22.07",
+      "brandMatch": {
+        "name": "品牌色4",
+        "hex": "#E76F51",
+        "similarity": 90
+      }
     },
     {
       "hex": "#E0A020",
       "rgb": "rgb(224, 160, 32)",
-      "percentage": "14.02"
+      "percentage": "14.02",
+      "brandMatch": {
+        "name": "辅助色",
+        "hex": "#F1A208",
+        "similarity": 94
+      }
     },
     {
-      "hex": "#100A000",
-      "rgb": "rgb(256, 160, 0)",
-      "percentage": "12.53"
+      "hex": "#FFA000",
+      "rgb": "rgb(255, 160, 0)",
+      "percentage": "12.53",
+      "brandMatch": {
+        "name": "辅助色",
+        "hex": "#F1A208",
+        "similarity": 96
+      }
     },
     {
       "hex": "#C0A020",
       "rgb": "rgb(192, 160, 32)",
-      "percentage": "10.87"
+      "percentage": "10.87",
+      "brandMatch": {
+        "name": "辅助色",
+        "hex": "#F1A208",
+        "similarity": 88
+      }
     },
     {
       "hex": "#A0A040",
       "rgb": "rgb(160, 160, 64)",
-      "percentage": "10.28"
+      "percentage": "10.28",
+      "brandMatch": {
+        "name": "强调色",
+        "hex": "#F4A261",
+        "similarity": 81
+      }
     },
     {
       "hex": "#E06020",
       "rgb": "rgb(224, 96, 32)",
-      "percentage": "6.28"
+      "percentage": "6.28",
+      "brandMatch": {
+        "name": "品牌色4",
+        "hex": "#E76F51",
+        "similarity": 90
+      }
     }
   ],
-  "extractedAt": "2026-06-10T08:15:46.126Z"
+  "brandPalette": [
+    "#E63946",
+    "#F1A208",
+    "#F4A261",
+    "#E76F51",
+    "#2A9D8F"
+  ],
+  "extractedAt": "2026-06-10T08:33:44.922Z"
 }

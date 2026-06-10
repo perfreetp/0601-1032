@@ -8,6 +8,7 @@ const { palette } = require('./commands/palette');
 const { type: typeCmd } = require('./commands/type');
 const { export: exportCmd } = require('./commands/export');
 const { review } = require('./commands/review');
+const { batch } = require('./commands/batch');
 
 const program = new Command();
 
@@ -44,6 +45,13 @@ program
   .command('scan')
   .description('扫描图片素材，检查尺寸和清晰度')
   .option('-d, --dir <dir>', '图片目录')
+  .option('--min-width <width>', '最低宽度 (px)')
+  .option('--min-height <height>', '最低高度 (px)')
+  .option('--dpi <dpi>', '目标 DPI')
+  .option('--formats <formats>', '允许的图片格式，逗号分隔')
+  .option('--max-size <mb>', '最大文件大小 (MB)')
+  .option('--sharpness <level>', '最低清晰度: 模糊/一般/清晰')
+  .option('--ratio-tolerance <ratio>', '比例容差 (0-1)')
   .action(async (options) => {
     try {
       await scan(options);
@@ -102,6 +110,7 @@ program
   .option('-s, --source <source>', '源文件或目录')
   .option('-f, --formats <formats>', '导出格式: digital,web,social_square,social_story,print_proof,thumbnail,all', 'all')
   .option('-q, --quality <quality>', '图片质量 (1-100)', '85')
+  .option('--no-separate-dirs', '不按封面创建独立子目录')
   .action(async (options) => {
     try {
       await exportCmd(options);
@@ -118,6 +127,20 @@ program
   .action(async (options) => {
     try {
       await review(options);
+    } catch (error) {
+      console.error(chalk.red('\n错误: ') + error.message);
+      process.exit(1);
+    }
+  });
+
+program
+  .command('batch')
+  .description('批量刊期清单 - 汇总多期项目状态')
+  .option('-d, --dir <dir>', '扫描目录', '.')
+  .option('-o, --output <output>', '导出汇总 JSON 文件路径')
+  .action(async (options) => {
+    try {
+      await batch(options);
     } catch (error) {
       console.error(chalk.red('\n错误: ') + error.message);
       process.exit(1);
@@ -148,6 +171,9 @@ ${chalk.yellow.bold('使用示例:')}
 
   ${chalk.green('# 审查封面清单')}
   cover review
+
+  ${chalk.green('# 批量汇总多期项目')}
+  cover batch --dir ./magazines
 `);
 
 program.parse(process.argv);

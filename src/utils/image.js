@@ -88,9 +88,9 @@ class ImageUtils {
     const buckets = {};
     
     pixels.forEach(([r, g, b]) => {
-      const qr = Math.round(r / 32) * 32;
-      const qg = Math.round(g / 32) * 32;
-      const qb = Math.round(b / 32) * 32;
+      const qr = Math.min(255, Math.max(0, Math.round(r / 32) * 32));
+      const qg = Math.min(255, Math.max(0, Math.round(g / 32) * 32));
+      const qb = Math.min(255, Math.max(0, Math.round(b / 32) * 32));
       const key = `${qr},${qg},${qb}`;
       
       if (!buckets[key]) {
@@ -112,9 +112,11 @@ class ImageUtils {
   }
 
   rgbToHex(r, g, b) {
+    const clamp = (val) => Math.min(255, Math.max(0, Math.round(val)));
     return '#' + [r, g, b].map(x => {
-      const hex = Math.round(x).toString(16);
-      return hex.length === 1 ? '0' + hex : hex;
+      const clamped = clamp(x);
+      const hex = clamped.toString(16).padStart(2, '0');
+      return hex;
     }).join('').toUpperCase();
   }
 
@@ -148,6 +150,43 @@ class ImageUtils {
       return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
     });
     return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+  }
+
+  colorDistance(hex1, hex2) {
+    const rgb1 = this.hexToRgb(hex1);
+    const rgb2 = this.hexToRgb(hex2);
+    
+    if (!rgb1 || !rgb2) return Infinity;
+    
+    const rmean = (rgb1.r + rgb2.r) / 2;
+    const r = rgb1.r - rgb2.r;
+    const g = rgb1.g - rgb2.g;
+    const b = rgb1.b - rgb2.b;
+    
+    return Math.sqrt(
+      (2 + rmean / 256) * r * r +
+      4 * g * g +
+      (2 + (255 - rmean) / 256) * b * b
+    );
+  }
+
+  findClosestColor(targetHex, colorPalette) {
+    let closest = null;
+    let minDistance = Infinity;
+    
+    colorPalette.forEach(color => {
+      const distance = this.colorDistance(targetHex, color.hex || color);
+      if (distance < minDistance) {
+        minDistance = distance;
+        closest = color;
+      }
+    });
+    
+    return {
+      color: closest,
+      distance: minDistance,
+      similarity: Math.max(0, Math.round((1 - minDistance / 765) * 100)),
+    };
   }
 
   isImageFile(filePath) {

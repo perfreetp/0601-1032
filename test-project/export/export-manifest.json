@@ -1,35 +1,180 @@
 {
-  "exportedAt": "2026-06-10T08:20:17.529Z",
-  "totalFiles": 3,
-  "successful": 3,
-  "failed": 0,
-  "files": [
+  "exportedAt": "2026-06-10T08:35:35.249Z",
+  "summary": {
+    "totalCovers": 4,
+    "totalExports": 12,
+    "successCount": 12,
+    "failedCount": 0,
+    "byType": {
+      "digital": {
+        "success": 4,
+        "failed": 0,
+        "total": 4
+      },
+      "social_square": {
+        "success": 4,
+        "failed": 0,
+        "total": 4
+      },
+      "web": {
+        "success": 4,
+        "failed": 0,
+        "total": 4
+      }
+    }
+  },
+  "covers": [
     {
-      "type": "digital",
-      "name": "电子刊封面 (A4 300dpi)",
-      "input": "covers\\draft\\test-cover.jpg",
-      "output": "export\\digital\\test-cover-digital.jpg",
-      "size": "2480x3508",
-      "fileSize": "114.99 KB",
-      "dpi": 300
+      "name": "autumn-cover",
+      "source": "covers\\draft\\autumn-cover.jpg",
+      "status": {
+        "digital": true,
+        "social": true,
+        "print": false,
+        "web": true
+      },
+      "successCount": 3,
+      "failedCount": 0,
+      "exports": {
+        "digital": {
+          "success": true,
+          "name": "电子刊封面 (A4 300dpi)",
+          "size": "2480x3508",
+          "fileSize": "76.5 KB",
+          "dpi": 300,
+          "path": "export\\digital\\autumn-cover\\autumn-cover-digital.jpg"
+        },
+        "social_square": {
+          "success": true,
+          "name": "社交方图 (1080x1080)",
+          "size": "1080x1080",
+          "fileSize": "15.64 KB",
+          "dpi": 72,
+          "path": "export\\social\\autumn-cover\\autumn-cover-social_square.jpg"
+        },
+        "web": {
+          "success": true,
+          "name": "网页版封面 (72dpi)",
+          "size": "1240x1754",
+          "fileSize": "24.18 KB",
+          "dpi": 72,
+          "path": "export\\web\\autumn-cover\\autumn-cover-web.jpg"
+        }
+      }
     },
     {
-      "type": "social_square",
-      "name": "社交方图 (1080x1080)",
-      "input": "covers\\draft\\test-cover.jpg",
-      "output": "export\\social\\test-cover-social_square.jpg",
-      "size": "1080x1080",
-      "fileSize": "24.45 KB",
-      "dpi": 72
+      "name": "spring-cover",
+      "source": "covers\\draft\\spring-cover.jpg",
+      "status": {
+        "digital": true,
+        "social": true,
+        "print": false,
+        "web": true
+      },
+      "successCount": 3,
+      "failedCount": 0,
+      "exports": {
+        "digital": {
+          "success": true,
+          "name": "电子刊封面 (A4 300dpi)",
+          "size": "2480x3508",
+          "fileSize": "93.69 KB",
+          "dpi": 300,
+          "path": "export\\digital\\spring-cover\\spring-cover-digital.jpg"
+        },
+        "social_square": {
+          "success": true,
+          "name": "社交方图 (1080x1080)",
+          "size": "1080x1080",
+          "fileSize": "17.64 KB",
+          "dpi": 72,
+          "path": "export\\social\\spring-cover\\spring-cover-social_square.jpg"
+        },
+        "web": {
+          "success": true,
+          "name": "网页版封面 (72dpi)",
+          "size": "1240x1754",
+          "fileSize": "28.48 KB",
+          "dpi": 72,
+          "path": "export\\web\\spring-cover\\spring-cover-web.jpg"
+        }
+      }
     },
     {
-      "type": "thumbnail",
-      "name": "缩略图",
-      "input": "covers\\draft\\test-cover.jpg",
-      "output": "export\\web\\test-cover-thumbnail.jpg",
-      "size": "320x454",
-      "fileSize": "5.72 KB",
-      "dpi": 72
+      "name": "summer-cover",
+      "source": "covers\\draft\\summer-cover.jpg",
+      "status": {
+        "digital": true,
+        "social": true,
+        "print": false,
+        "web": true
+      },
+      "successCount": 3,
+      "failedCount": 0,
+      "exports": {
+        "digital": {
+          "success": true,
+          "name": "电子刊封面 (A4 300dpi)",
+          "size": "2480x3508",
+          "fileSize": "84.03 KB",
+          "dpi": 300,
+          "path": "export\\digital\\summer-cover\\summer-cover-digital.jpg"
+        },
+        "social_square": {
+          "success": true,
+          "name": "社交方图 (1080x1080)",
+          "size": "1080x1080",
+          "fileSize": "15.91 KB",
+          "dpi": 72,
+          "path": "export\\social\\summer-cover\\summer-cover-social_square.jpg"
+        },
+        "web": {
+          "success": true,
+          "name": "网页版封面 (72dpi)",
+          "size": "1240x1754",
+          "fileSize": "25.88 KB",
+          "dpi": 72,
+          "path": "export\\web\\summer-cover\\summer-cover-web.jpg"
+        }
+      }
+    },
+    {
+      "name": "test-cover",
+      "source": "covers\\draft\\test-cover.jpg",
+      "status": {
+        "digital": true,
+        "social": true,
+        "print": false,
+        "web": true
+      },
+      "successCount": 3,
+      "failedCount": 0,
+      "exports": {
+        "digital": {
+          "success": true,
+          "name": "电子刊封面 (A4 300dpi)",
+          "size": "2480x3508",
+          "fileSize": "114.99 KB",
+          "dpi": 300,
+          "path": "export\\digital\\test-cover\\test-cover-digital.jpg"
+        },
+        "social_square": {
+          "success": true,
+          "name": "社交方图 (1080x1080)",
+          "size": "1080x1080",
+          "fileSize": "24.45 KB",
+          "dpi": 72,
+          "path": "export\\social\\test-cover\\test-cover-social_square.jpg"
+        },
+        "web": {
+          "success": true,
+          "name": "网页版封面 (72dpi)",
+          "size": "1240x1754",
+          "fileSize": "38.03 KB",
+          "dpi": 72,
+          "path": "export\\web\\test-cover\\test-cover-web.jpg"
+        }
+      }
     }
   ]
 }

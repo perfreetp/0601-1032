@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-06-10T08:37:41.707Z",
+  "totalProjects": 2,
+  "summary": {
+    "completed": 0,
+    "inProgress": 0,
+    "warning": 1,
+    "critical": 1,
+    "pending": 0,
+    "totalImages": 1,
+    "totalExports": 15
+  },
+  "projects": [
+    {
+      "name": "春季时尚刊",
+      "issue": "2024-03",
+      "magazine": "Design Weekly",
+      "path": "D:\\trae-bz\\TraeProjects\\1032\\test-project",
+      "relativePath": "test-project",
+      "status": "active",
+      "createdAt": "2026-06-10T08:13:03.912Z",
+      "layout": "经典版式",
+      "theme": "暖色调",
+      "assets": {
+        "imageCount": 1,
+        "imageSize": 150482
+      },
+      "covers": {
+        "draftCount": 6,
+        "finalCount": 0
+      },
+      "export": {
+        "hasExport": true,
+        "exportedFiles": 15,
+        "byType": {
+          "digital": 5,
+          "web": 5,
+          "social": 5,
+          "print": 0,
+          "thumbnail": 0
+        }
+      },
+      "review": {
+        "criticalIssues": 1,
+        "warningIssues": 1,
+        "infoIssues": 17,
+        "hasReviewReport": true
+      },
+      "missingImages": false,
+      "overallStatus": "critical"
+    },
+    {
+      "name": "夏季时尚刊",
+      "issue": "2024-06",
+      "magazine": "Design Weekly",
+      "path": "D:\\trae-bz\\TraeProjects\\1032\\test-project-2",
+      "relativePath": "test-project-2",
+      "status": "active",
+      "createdAt": "2026-06-10T08:37:08.584Z",
+      "layout": "现代版式",
+      "theme": "冷色调",
+      "assets": {
+        "imageCount": 0,
+        "imageSize": 0
+      },
+      "covers": {
+        "draftCount": 0,
+        "finalCount": 0
+      },
+      "export": {
+        "hasExport": true,
+        "exportedFiles": 0,
+        "byType": {
+          "digital": 0,
+          "web": 0,
+          "social": 0,
+          "print": 0,
+          "thumbnail": 0
+        }
+      },
+      "review": {
+        "criticalIssues": 0,
+        "warningIssues": 0,
+        "infoIssues": 0,
+        "hasReviewReport": false
+      },
+      "missingImages": true,
+      "overallStatus": "warning"
+    }
+  ]
+}

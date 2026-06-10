@@ -1,43 +1,63 @@
 {
   "total": 1,
-  "valid": [],
-  "warnings": [],
-  "errors": [
-    {
-      "path": "D:\\trae-bz\\TraeProjects\\1032\\test-project\\assets\\images\\test-cover.jpg",
-      "name": "test-cover.jpg",
-      "width": 2480,
-      "height": 3508,
-      "format": "jpeg",
-      "size": 150482,
-      "sizeKB": "146.96",
-      "sizeMB": "0.14",
-      "dpi": 72,
-      "hasAlpha": false,
-      "sharpness": "模糊",
-      "aspectRatio": "0.7070",
-      "issues": [
-        {
-          "type": "sharpness",
-          "severity": "error",
-          "message": "图片清晰度不足，可能影响印刷质量"
-        },
-        {
-          "type": "dpi",
-          "severity": "warning",
-          "message": "DPI 较低 (72)，打印建议 300 DPI"
-        }
-      ]
-    }
-  ],
-  "bySize": {
-    "标准 (5-10MP)": 1
+  "valid": 0,
+  "warnings": 0,
+  "errors": 1,
+  "averageSize": {
+    "width": 2480,
+    "height": 3508
   },
   "byFormat": {
     "jpeg": 1
   },
-  "averageSize": {
-    "width": 2480,
-    "height": 3508
-  }
+  "bySize": {
+    "标准 (5-10MP)": 1
+  },
+  "issuesByCause": {
+    "size": {
+      "name": "尺寸不足",
+      "count": 0,
+      "images": []
+    },
+    "sharpness": {
+      "name": "清晰度不足",
+      "count": 1,
+      "images": [
+        {
+          "name": "test-cover.jpg",
+          "path": "assets\\images\\test-cover.jpg",
+          "current": "模糊",
+          "required": "一般"
+        }
+      ]
+    },
+    "filesize": {
+      "name": "文件过大",
+      "count": 0,
+      "images": []
+    },
+    "dpi": {
+      "name": "DPI 不足",
+      "count": 1,
+      "images": [
+        {
+          "name": "test-cover.jpg",
+          "path": "assets\\images\\test-cover.jpg",
+          "current": "72 DPI",
+          "required": "150 DPI"
+        }
+      ]
+    },
+    "ratio": {
+      "name": "比例不符",
+      "count": 0,
+      "images": []
+    },
+    "format": {
+      "name": "格式不支持",
+      "count": 0,
+      "images": []
+    }
+  },
+  "scannedAt": "2026-06-10T08:34:18.709Z"
 }

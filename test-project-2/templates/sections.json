@@ -1,0 +1,27 @@
+[
+  {
+    "id": "cover",
+    "name": "封面",
+    "order": 1
+  },
+  {
+    "id": "contents",
+    "name": "目录",
+    "order": 2
+  },
+  {
+    "id": "feature",
+    "name": "特别策划",
+    "order": 3
+  },
+  {
+    "id": "lifestyle",
+    "name": "生活方式",
+    "order": 4
+  },
+  {
+    "id": "culture",
+    "name": "文化艺术",
+    "order": 5
+  }
+]

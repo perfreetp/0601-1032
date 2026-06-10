@@ -258,20 +258,44 @@ async function analyzeImagePalette(imagePath, config, projectRoot) {
     const colors = await imageUtils.extractColors(imagePath, 6);
     spinner.succeed('配色提取完成');
 
+    const brandPalette = [
+      { name: '主色', hex: config.brand.primaryColor },
+      { name: '辅助色', hex: config.brand.secondaryColor },
+      { name: '强调色', hex: config.brand.accentColor },
+      ...(config.brand.palette || []).map((hex, i) => ({ name: `品牌色${i + 1}`, hex })),
+    ];
+
+    const colorsWithBrandMatch = colors.map(color => {
+      const match = imageUtils.findClosestColor(color.hex, brandPalette);
+      return {
+        ...color,
+        brandMatch: {
+          name: match.color?.name || '无匹配',
+          hex: match.color?.hex || null,
+          similarity: match.similarity,
+        },
+      };
+    });
+
     logger.section('图片主色调');
 
     const Table = require('cli-table3');
     const table = new Table({
-      head: ['排名', '颜色', '占比', '预览'],
-      colWidths: [10, 15, 15, 20],
+      head: ['排名', '提取色', '占比', '品牌色匹配', '相似度'],
+      colWidths: [8, 18, 12, 22, 10],
     });
 
-    colors.forEach((color, index) => {
+    colorsWithBrandMatch.forEach((color, index) => {
+      const brandMatchText = color.brandMatch.hex
+        ? `${colorBlock(color.brandMatch.hex, 3)} ${color.brandMatch.name}`
+        : '无匹配';
+      
       table.push([
         `${index + 1}`,
-        color.hex,
+        colorBlock(color.hex, 4),
         `${color.percentage}%`,
-        colorBlock(color.hex, 8),
+        brandMatchText,
+        `${color.brandMatch.similarity}%`,
       ]);
     });
 
@@ -284,13 +308,24 @@ async function analyzeImagePalette(imagePath, config, projectRoot) {
     logger.info(`可将主色调提取色作为本期主题色: ${colorBlock(primaryColor, 4)} ${primaryColor}`);
     logger.info(`辅助色可选用: ${colorBlock(secondaryColor, 4)} ${secondaryColor}`);
 
+    const highSimilarityColors = colorsWithBrandMatch.filter(c => c.brandMatch.similarity >= 70);
+    if (highSimilarityColors.length > 0) {
+      logger.info(`\n有 ${highSimilarityColors.length} 个提取色与品牌色高度匹配 (≥70%)`);
+    }
+
+    const lowSimilarityColors = colorsWithBrandMatch.filter(c => c.brandMatch.similarity < 50);
+    if (lowSimilarityColors.length > 0) {
+      logger.warn(`有 ${lowSimilarityColors.length} 个提取色与品牌色差异较大 (<50%)，建议考虑调整`);
+    }
+
     const contrast = imageUtils.getContrastRatio(colors[0]?.hex || '#000000', '#FFFFFF');
-    logger.info(`主色调与白色对比度: ${contrast.toFixed(2)}:1`);
+    logger.info(`主色调与白色对比度: ${contrast.toFixed(2)}:1 ${getContrastRating(contrast)}`);
 
     const outputPath = path.join(projectRoot, 'review', 'palette-analysis.json');
     await fs.writeJson(outputPath, {
       image: path.basename(imagePath),
-      colors,
+      colors: colorsWithBrandMatch,
+      brandPalette: config.brand.palette,
       extractedAt: new Date().toISOString(),
     }, { spaces: 2 });
 
