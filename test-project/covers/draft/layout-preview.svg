@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="3508" viewBox="0 0 2480 3508">
+  <defs>
+    <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#ddd" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  
+  <rect width="100%" height="100%" fill="white"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+  
+  <rect x="124" y="175" 
+        width="2232" height="3157"
+        fill="none" stroke="#ff9999" stroke-width="2" stroke-dasharray="10,5"/>
+  <text x="134" y="200" 
+        font-size="24" fill="#ff6666" font-family="Arial">安全区</text>
+
+  <rect x="198" y="175" width="2083" height="526"
+        fill="#E6394620" stroke="#E63946" stroke-width="2"/>
+  <text x="208" y="205" font-size="28" font-family="Arial" 
+        fill="#333" font-weight="bold">标题区</text>
+  <text x="208" y="235" font-size="18" font-family="Arial" fill="#666">
+    2083 × 526 px
+  </text>
+  <rect x="0" y="772" width="2480" height="1929"
+        fill="#E0E0E0" stroke="#E0E0E0" stroke-width="2"/>
+  <text x="10" y="802" font-size="28" font-family="Arial" 
+        fill="#333" font-weight="bold">封面图区</text>
+  <text x="10" y="832" font-size="18" font-family="Arial" fill="#666">
+    2480 × 1929 px
+  </text>
+  <rect x="1736" y="3087" width="620" height="281"
+        fill="#F0F0F0" stroke="#F0F0F0" stroke-width="2"/>
+  <text x="1746" y="3117" font-size="28" font-family="Arial" 
+        fill="#333" font-weight="bold">条码区</text>
+  <text x="1746" y="3147" font-size="18" font-family="Arial" fill="#666">
+    620 × 281 px
+  </text>
+  <rect x="198" y="3087" width="744" height="281"
+        fill="#F1A20820" stroke="#F1A820" stroke-width="2"/>
+  <text x="208" y="3117" font-size="28" font-family="Arial" 
+        fill="#333" font-weight="bold">刊期区</text>
+  <text x="208" y="3147" font-size="18" font-family="Arial" fill="#666">
+    744 × 281 px
+  </text>
+  <g id="section-grid">
+    <rect x="40" y="702" width="787" height="867"
+          fill="#F4A26120" stroke="#F4A261" stroke-width="1.5" rx="8"/>
+    <text x="433.5" y="1135.5" 
+          text-anchor="middle" dominant-baseline="middle"
+          font-size="24" font-family="Arial" fill="#333">封面</text>
+    <rect x="847" y="702" width="787" height="867"
+          fill="#F4A26120" stroke="#F4A261" stroke-width="1.5" rx="8"/>
+    <text x="1240.5" y="1135.5" 
+          text-anchor="middle" dominant-baseline="middle"
+          font-size="24" font-family="Arial" fill="#333">目录</text>
+    <rect x="1654" y="702" width="787" height="867"
+          fill="#F4A26120" stroke="#F4A261" stroke-width="1.5" rx="8"/>
+    <text x="2047.5" y="1135.5" 
+          text-anchor="middle" dominant-baseline="middle"
+          font-size="24" font-family="Arial" fill="#333">特别策划</text>
+    <rect x="40" y="1589" width="787" height="867"
+          fill="#F4A26120" stroke="#F4A261" stroke-width="1.5" rx="8"/>
+    <text x="433.5" y="2022.5" 
+          text-anchor="middle" dominant-baseline="middle"
+          font-size="24" font-family="Arial" fill="#333">生活方式</text>
+    <rect x="847" y="1589" width="787" height="867"
+          fill="#F4A26120" stroke="#F4A261" stroke-width="1.5" rx="8"/>
+    <text x="1240.5" y="2022.5" 
+          text-anchor="middle" dominant-baseline="middle"
+          font-size="24" font-family="Arial" fill="#333">文化艺术</text>
+  </g>
+  <text x="1240" y="3478" text-anchor="middle" 
+        font-size="20" font-family="Arial" fill="#999">
+    Design Weekly - 2024-03 - 经典版式
+  </text>
+</svg>

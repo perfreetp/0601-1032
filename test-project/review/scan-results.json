@@ -1,0 +1,43 @@
+{
+  "total": 1,
+  "valid": [],
+  "warnings": [],
+  "errors": [
+    {
+      "path": "D:\\trae-bz\\TraeProjects\\1032\\test-project\\assets\\images\\test-cover.jpg",
+      "name": "test-cover.jpg",
+      "width": 2480,
+      "height": 3508,
+      "format": "jpeg",
+      "size": 150482,
+      "sizeKB": "146.96",
+      "sizeMB": "0.14",
+      "dpi": 72,
+      "hasAlpha": false,
+      "sharpness": "模糊",
+      "aspectRatio": "0.7070",
+      "issues": [
+        {
+          "type": "sharpness",
+          "severity": "error",
+          "message": "图片清晰度不足，可能影响印刷质量"
+        },
+        {
+          "type": "dpi",
+          "severity": "warning",
+          "message": "DPI 较低 (72)，打印建议 300 DPI"
+        }
+      ]
+    }
+  ],
+  "bySize": {
+    "标准 (5-10MP)": 1
+  },
+  "byFormat": {
+    "jpeg": 1
+  },
+  "averageSize": {
+    "width": 2480,
+    "height": 3508
+  }
+}

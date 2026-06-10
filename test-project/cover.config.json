@@ -1,0 +1,105 @@
+{
+  "project": {
+    "name": "春季时尚刊",
+    "version": "1.0.0",
+    "createdAt": "2026-06-10T08:13:03.912Z"
+  },
+  "magazine": {
+    "name": "Design Weekly",
+    "publisher": "创意出版社",
+    "issue": "2024-03",
+    "publicationDate": ""
+  },
+  "brand": {
+    "primaryColor": "#E63946",
+    "secondaryColor": "#F1A208",
+    "accentColor": "#F4A261",
+    "backgroundColor": "#FFFFFF",
+    "textColor": "#333333",
+    "paletteName": "暖色调",
+    "palette": [
+      "#E63946",
+      "#F1A208",
+      "#F4A261",
+      "#E76F51",
+      "#2A9D8F"
+    ]
+  },
+  "layout": {
+    "template": "classic",
+    "templateName": "经典版式",
+    "titleArea": {
+      "x": 0.08,
+      "y": 0.05,
+      "width": 0.84,
+      "height": 0.15
+    },
+    "coverImageArea": {
+      "x": 0,
+      "y": 0.22,
+      "width": 1,
+      "height": 0.55
+    },
+    "barcodeArea": {
+      "x": 0.7,
+      "y": 0.88,
+      "width": 0.25,
+      "height": 0.08
+    },
+    "issueArea": {
+      "x": 0.08,
+      "y": 0.88,
+      "width": 0.3,
+      "height": 0.08
+    },
+    "bleed": 3,
+    "safeArea": 5
+  },
+  "typography": {
+    "titleFont": "Georgia",
+    "subtitleFont": "Georgia",
+    "bodyFont": "Arial",
+    "titleSize": 72,
+    "subtitleSize": 36,
+    "bodySize": 12,
+    "lineHeight": 1.5,
+    "letterSpacing": 0
+  },
+  "sections": [
+    {
+      "id": "cover",
+      "name": "封面",
+      "order": 1
+    },
+    {
+      "id": "contents",
+      "name": "目录",
+      "order": 2
+    },
+    {
+      "id": "feature",
+      "name": "特别策划",
+      "order": 3
+    },
+    {
+      "id": "lifestyle",
+      "name": "生活方式",
+      "order": 4
+    },
+    {
+      "id": "culture",
+      "name": "文化艺术",
+      "order": 5
+    }
+  ],
+  "assets": {
+    "images": [],
+    "covers": []
+  },
+  "review": {
+    "missingImages": [],
+    "textOverflow": [],
+    "copyrightNotes": [],
+    "modificationList": []
+  }
+}

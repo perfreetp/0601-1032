@@ -1,0 +1,162 @@
+{
+  "name": "春季时尚刊",
+  "issue": "2024-03",
+  "template": "经典版式",
+  "canvasSize": {
+    "width": 2480,
+    "height": 3508
+  },
+  "areas": {
+    "title": {
+      "x": 198,
+      "y": 175,
+      "width": 2083,
+      "height": 526,
+      "type": "title",
+      "content": "Design Weekly",
+      "fontSize": 72,
+      "font": "Georgia",
+      "color": "#E63946",
+      "alignment": "center"
+    },
+    "coverImage": {
+      "x": 0,
+      "y": 772,
+      "width": 2480,
+      "height": 1929,
+      "type": "image",
+      "content": "封面主图"
+    },
+    "barcode": {
+      "x": 1736,
+      "y": 3087,
+      "width": 620,
+      "height": 281,
+      "type": "barcode",
+      "content": "条码区域"
+    },
+    "issue": {
+      "x": 198,
+      "y": 3087,
+      "width": 744,
+      "height": 281,
+      "type": "issue",
+      "content": "2024-03",
+      "fontSize": 36,
+      "font": "Georgia",
+      "color": "#333333"
+    }
+  },
+  "safeArea": {
+    "x": 124,
+    "y": 175,
+    "width": 2232,
+    "height": 3157
+  },
+  "bleedArea": {
+    "x": -74,
+    "y": -105,
+    "width": 2629,
+    "height": 3718
+  },
+  "grid": {
+    "columns": 3,
+    "rows": 2,
+    "gutter": 20,
+    "margin": 40,
+    "cells": [
+      {
+        "id": "cover",
+        "name": "封面",
+        "order": 1,
+        "column": 0,
+        "row": 0,
+        "x": 40,
+        "y": 702,
+        "width": 787,
+        "height": 867,
+        "hasImage": false,
+        "title": "封面"
+      },
+      {
+        "id": "contents",
+        "name": "目录",
+        "order": 2,
+        "column": 1,
+        "row": 0,
+        "x": 847,
+        "y": 702,
+        "width": 787,
+        "height": 867,
+        "hasImage": false,
+        "title": "目录"
+      },
+      {
+        "id": "feature",
+        "name": "特别策划",
+        "order": 3,
+        "column": 2,
+        "row": 0,
+        "x": 1654,
+        "y": 702,
+        "width": 787,
+        "height": 867,
+        "hasImage": false,
+        "title": "特别策划"
+      },
+      {
+        "id": "lifestyle",
+        "name": "生活方式",
+        "order": 4,
+        "column": 0,
+        "row": 1,
+        "x": 40,
+        "y": 1589,
+        "width": 787,
+        "height": 867,
+        "hasImage": false,
+        "title": "生活方式"
+      },
+      {
+        "id": "culture",
+        "name": "文化艺术",
+        "order": 5,
+        "column": 1,
+        "row": 1,
+        "x": 847,
+        "y": 1589,
+        "width": 787,
+        "height": 867,
+        "hasImage": false,
+        "title": "文化艺术"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "cover",
+      "name": "封面",
+      "order": 1
+    },
+    {
+      "id": "contents",
+      "name": "目录",
+      "order": 2
+    },
+    {
+      "id": "feature",
+      "name": "特别策划",
+      "order": 3
+    },
+    {
+      "id": "lifestyle",
+      "name": "生活方式",
+      "order": 4
+    },
+    {
+      "id": "culture",
+      "name": "文化艺术",
+      "order": 5
+    }
+  ]
+}

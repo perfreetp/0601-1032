@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  
+  <text x="60" y="60" font-size="32" font-family="Georgia" fill="#E63946" font-weight="bold">
+    字体排版预览
+  </text>
+  
+  <text x="60" y="120" font-size="51px" font-family="Georgia" fill="#E63946" font-weight="bold">
+    Display 超大标题
+  </text>
+  <text x="60" y="191" font-size="38px" font-family="Georgia" fill="#E63946" font-weight="bold">
+    Heading 1 一级标题
+  </text>
+  <text x="60" y="249" font-size="28px" font-family="Georgia" fill="#F1A208" font-weight="bold">
+    Heading 2 二级标题
+  </text>
+  <text x="60" y="297" font-size="21px" font-family="Georgia" fill="#333333">
+    Heading 3 三级标题
+  </text>
+  <text x="60" y="338" font-size="16px" font-family="Georgia" fill="#333333">
+    Heading 4 四级标题
+  </text>
+  <text x="60" y="384" font-size="12px" font-family="Arial" fill="#333333">
+    Body 正文文字，用于段落内容。好的排版应该让阅读舒适流畅，
+  </text>
+  <text x="60" y="407" font-size="12px" font-family="Arial" fill="#333333">
+    行距适中，字距合理，整体视觉节奏舒适自然。
+  </text>
+  <text x="60" y="445" font-size="9px" font-family="Arial" fill="#999999">
+    Small 小号文字，用于辅助说明和注释。
+  </text>
+  <text x="60" y="484" font-size="7px" font-family="Arial" fill="#AAAAAA">
+    Caption 说明文字，用于图片说明和脚注。
+  </text>
+  <line x1="60" y1="531" x2="740" y2="531" stroke="#DDDDDD" stroke-width="1"/>
+  <text x="60" y="561" font-size="20" font-family="Georgia" fill="#E63946" font-weight="bold">
+    字体组合
+  </text>
+  <text x="60" y="596" font-size="16" font-family="Arial" fill="#333333">
+    标题字体: Georgia   |   副标题: Georgia   |   正文: Arial
+  </text>
+  <text x="60" y="626" font-size="16" font-family="Arial" fill="#333333">
+    字号比例: 完全四度 (1.333)   |   基准字号: 12px   |   行高: 1.5
+  </text>
+</svg>

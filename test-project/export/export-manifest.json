@@ -1,0 +1,35 @@
+{
+  "exportedAt": "2026-06-10T08:20:17.529Z",
+  "totalFiles": 3,
+  "successful": 3,
+  "failed": 0,
+  "files": [
+    {
+      "type": "digital",
+      "name": "电子刊封面 (A4 300dpi)",
+      "input": "covers\\draft\\test-cover.jpg",
+      "output": "export\\digital\\test-cover-digital.jpg",
+      "size": "2480x3508",
+      "fileSize": "114.99 KB",
+      "dpi": 300
+    },
+    {
+      "type": "social_square",
+      "name": "社交方图 (1080x1080)",
+      "input": "covers\\draft\\test-cover.jpg",
+      "output": "export\\social\\test-cover-social_square.jpg",
+      "size": "1080x1080",
+      "fileSize": "24.45 KB",
+      "dpi": 72
+    },
+    {
+      "type": "thumbnail",
+      "name": "缩略图",
+      "input": "covers\\draft\\test-cover.jpg",
+      "output": "export\\web\\test-cover-thumbnail.jpg",
+      "size": "320x454",
+      "fileSize": "5.72 KB",
+      "dpi": 72
+    }
+  ]
+}

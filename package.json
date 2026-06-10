@@ -1,0 +1,32 @@
+{
+  "name": "cover-cli",
+  "version": "1.0.0",
+  "description": "创意设计平台命令行工具 - 给杂志编辑批量整理电子刊封面方案",
+  "main": "src/index.js",
+  "bin": {
+    "cover": "./bin/cover.js"
+  },
+  "scripts": {
+    "start": "node bin/cover.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "cover-design",
+    "magazine",
+    "cli",
+    "creative",
+    "design"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "cli-table3": "^0.6.5",
+    "commander": "^11.1.0",
+    "fs-extra": "^11.2.0",
+    "inquirer": "^8.2.6",
+    "kleur": "^4.1.5",
+    "ora": "^5.4.1",
+    "sharp": "^0.33.1"
+  }
+}

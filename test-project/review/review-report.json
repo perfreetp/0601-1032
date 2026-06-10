@@ -1,0 +1,158 @@
+{
+  "summary": {
+    "totalIssues": 19,
+    "critical": 1,
+    "warning": 1,
+    "info": 17
+  },
+  "missingImages": [
+    {
+      "severity": "critical",
+      "category": "缺图",
+      "item": "封面主图",
+      "description": "图片目录中没有找到任何图片素材",
+      "suggestion": "添加至少一张封面主图到 assets/images/ 目录"
+    },
+    {
+      "severity": "warning",
+      "category": "缺图",
+      "item": "栏目配图",
+      "description": "栏目数量 (5) 多于可用图片数量 (0)",
+      "suggestion": "补充栏目配图或减少栏目数量"
+    }
+  ],
+  "textOverflow": [],
+  "copyright": [
+    {
+      "category": "版权备注",
+      "item": "出版日期",
+      "description": "未设置出版日期",
+      "status": "待补充"
+    },
+    {
+      "category": "版权备注",
+      "item": "图片版权",
+      "description": "请确认所有使用图片均已获得授权",
+      "status": "待确认"
+    },
+    {
+      "category": "版权备注",
+      "item": "字体授权",
+      "description": "请确认使用字体已获得商用授权",
+      "status": "待确认"
+    },
+    {
+      "category": "版权备注",
+      "item": "内容审核",
+      "description": "封面内容需符合出版规范和相关法规",
+      "status": "待审核"
+    },
+    {
+      "category": "版权备注",
+      "item": "品牌规范",
+      "description": "使用 暖色调 配色方案",
+      "status": "已设置"
+    }
+  ],
+  "modifications": [
+    {
+      "id": 1,
+      "category": "修改清单",
+      "priority": "高",
+      "task": "确认封面主图并替换占位图",
+      "status": "待处理",
+      "assignee": "设计师"
+    },
+    {
+      "id": 2,
+      "category": "修改清单",
+      "priority": "高",
+      "task": "校对杂志名称和刊期编号文字",
+      "status": "待处理",
+      "assignee": "编辑"
+    },
+    {
+      "id": 3,
+      "category": "修改清单",
+      "priority": "中",
+      "task": "调整各栏目图片和标题位置",
+      "status": "待处理",
+      "assignee": "设计师"
+    },
+    {
+      "id": 4,
+      "category": "修改清单",
+      "priority": "中",
+      "task": "检查条码位置和尺寸是否规范",
+      "status": "待处理",
+      "assignee": "设计师"
+    },
+    {
+      "id": 5,
+      "category": "修改清单",
+      "priority": "低",
+      "task": "确认最终配色方案",
+      "status": "待确认",
+      "assignee": "主编"
+    },
+    {
+      "id": 6,
+      "category": "修改清单",
+      "priority": "低",
+      "task": "导出前最终校对所有文字",
+      "status": "待处理",
+      "assignee": "编辑"
+    },
+    {
+      "id": 10,
+      "category": "栏目修改",
+      "priority": "中",
+      "task": "封面 - 确认图片和标题内容",
+      "status": "待处理",
+      "assignee": "栏目编辑"
+    },
+    {
+      "id": 11,
+      "category": "栏目修改",
+      "priority": "中",
+      "task": "目录 - 确认图片和标题内容",
+      "status": "待处理",
+      "assignee": "栏目编辑"
+    },
+    {
+      "id": 12,
+      "category": "栏目修改",
+      "priority": "中",
+      "task": "特别策划 - 确认图片和标题内容",
+      "status": "待处理",
+      "assignee": "栏目编辑"
+    },
+    {
+      "id": 13,
+      "category": "栏目修改",
+      "priority": "中",
+      "task": "生活方式 - 确认图片和标题内容",
+      "status": "待处理",
+      "assignee": "栏目编辑"
+    },
+    {
+      "id": 14,
+      "category": "栏目修改",
+      "priority": "中",
+      "task": "文化艺术 - 确认图片和标题内容",
+      "status": "待处理",
+      "assignee": "栏目编辑"
+    }
+  ],
+  "imageQuality": [],
+  "layoutCheck": [],
+  "brandCheck": [
+    {
+      "severity": "info",
+      "category": "品牌规范",
+      "item": "色彩对比度",
+      "description": "主色与背景对比度合格 (4.17:1)",
+      "suggestion": ""
+    }
+  ]
+}

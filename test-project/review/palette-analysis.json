@@ -1,0 +1,36 @@
+{
+  "image": "test-cover.jpg",
+  "colors": [
+    {
+      "hex": "#E08020",
+      "rgb": "rgb(224, 128, 32)",
+      "percentage": "22.07"
+    },
+    {
+      "hex": "#E0A020",
+      "rgb": "rgb(224, 160, 32)",
+      "percentage": "14.02"
+    },
+    {
+      "hex": "#100A000",
+      "rgb": "rgb(256, 160, 0)",
+      "percentage": "12.53"
+    },
+    {
+      "hex": "#C0A020",
+      "rgb": "rgb(192, 160, 32)",
+      "percentage": "10.87"
+    },
+    {
+      "hex": "#A0A040",
+      "rgb": "rgb(160, 160, 64)",
+      "percentage": "10.28"
+    },
+    {
+      "hex": "#E06020",
+      "rgb": "rgb(224, 96, 32)",
+      "percentage": "6.28"
+    }
+  ],
+  "extractedAt": "2026-06-10T08:15:46.126Z"
+}

@@ -1,0 +1,93 @@
+{
+  "typography": {
+    "titleFont": "Georgia",
+    "subtitleFont": "Georgia",
+    "bodyFont": "Arial",
+    "titleSize": 72,
+    "subtitleSize": 36,
+    "bodySize": 12,
+    "lineHeight": 1.5,
+    "letterSpacing": 0
+  },
+  "typeScale": {
+    "name": "完全四度",
+    "ratio": 1.333,
+    "baseSize": 12,
+    "levels": [
+      {
+        "name": "Caption",
+        "size": 7,
+        "level": -2
+      },
+      {
+        "name": "Small",
+        "size": 9,
+        "level": -1
+      },
+      {
+        "name": "Body",
+        "size": 12,
+        "level": 0
+      },
+      {
+        "name": "H4",
+        "size": 16,
+        "level": 1
+      },
+      {
+        "name": "H3",
+        "size": 21,
+        "level": 2
+      },
+      {
+        "name": "H2",
+        "size": 28,
+        "level": 3
+      },
+      {
+        "name": "H1",
+        "size": 38,
+        "level": 4
+      },
+      {
+        "name": "Display",
+        "size": 51,
+        "level": 5
+      }
+    ]
+  },
+  "pairings": [
+    {
+      "id": "elegant",
+      "name": "优雅衬线组合",
+      "title": "Georgia",
+      "subtitle": "Georgia",
+      "body": "Arial",
+      "description": "传统杂志风格，适合时尚、文化类刊物"
+    },
+    {
+      "id": "modern",
+      "name": "现代无衬线组合",
+      "title": "Helvetica",
+      "subtitle": "Helvetica",
+      "body": "Arial",
+      "description": "简洁现代，适合科技、商业类刊物"
+    },
+    {
+      "id": "mixed",
+      "name": "衬线无衬线混搭",
+      "title": "Georgia",
+      "subtitle": "Arial",
+      "body": "Arial",
+      "description": "标题有质感，正文易读，适合综合类刊物"
+    },
+    {
+      "id": "bold",
+      "name": "粗体冲击组合",
+      "title": "Impact",
+      "subtitle": "Arial",
+      "body": "Arial",
+      "description": "视觉冲击力强，适合娱乐、运动类刊物"
+    }
+  ]
+}
