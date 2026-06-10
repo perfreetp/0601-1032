@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-06-10T09:48:28.805Z",
+  "totalProjects": 2,
+  "summary": {
+    "totalImages": 1,
+    "totalValid": 0,
+    "totalWarnings": 0,
+    "totalErrors": 1
+  },
+  "projects": [
+    {
+      "projectName": "春季时尚刊",
+      "issue": "2024-03",
+      "projectPath": "d:\\trae-bz\\TraeProjects\\1032\\test-project",
+      "total": 1,
+      "valid": 0,
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "projectName": "夏季时尚刊",
+      "issue": "2024-06",
+      "projectPath": "d:\\trae-bz\\TraeProjects\\1032\\test-project-2",
+      "total": 0,
+      "valid": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "issues": [
+    {
+      "project": "春季时尚刊",
+      "issue": "2024-03",
+      "cause": "清晰度不足",
+      "causeKey": "sharpness",
+      "fileName": "test-cover.jpg",
+      "filePath": "assets\\images\\test-cover.jpg",
+      "current": "模糊",
+      "required": "一般"
+    },
+    {
+      "project": "春季时尚刊",
+      "issue": "2024-03",
+      "cause": "DPI 不足",
+      "causeKey": "dpi",
+      "fileName": "test-cover.jpg",
+      "filePath": "assets\\images\\test-cover.jpg",
+      "current": "72 DPI",
+      "required": "300 DPI"
+    }
+  ]
+}

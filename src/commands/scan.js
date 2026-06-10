@@ -9,6 +9,10 @@ const { COVER_SIZES, IMAGE_EXTENSIONS } = require('../constants');
 async function scan(options = {}) {
   logger.title('扫描图片素材');
 
+  if (options.batch) {
+    return await batchScan(options);
+  }
+
   const config = configManager.get();
   const projectRoot = configManager.getProjectRoot();
   
@@ -37,6 +41,12 @@ async function scan(options = {}) {
     }
 
     const results = analyzeImages(images, config, qualityRules);
+    results.scanDir = scanDir;
+    results.projectRoot = projectRoot;
+    results.projectName = config.project?.name || path.basename(projectRoot);
+    results.issue = config.magazine?.issue || '';
+    results.qualityRules = qualityRules;
+    
     displayResults(results, scanDir, projectRoot);
     displayIssuesByCause(results, projectRoot);
     await saveScanResults(results, projectRoot);
@@ -47,6 +57,232 @@ async function scan(options = {}) {
     logger.error(error.message);
     throw error;
   }
+}
+
+async function batchScan(options = {}) {
+  const baseDir = options.dir ? path.resolve(options.dir) : process.cwd();
+  const { findProjects } = require('./batch');
+  
+  const spinner = logger.progress('正在扫描多期项目...');
+  
+  try {
+    const projects = await findProjects(baseDir);
+    spinner.succeed(`找到 ${projects.length} 个刊期项目`);
+
+    if (projects.length === 0) {
+      logger.warn('未找到任何刊期项目');
+      return;
+    }
+
+    const allResults = [];
+    const allIssues = [];
+    
+    for (const project of projects) {
+      try {
+        const projectConfig = await fs.readJson(project.configPath);
+        const imagesDir = path.join(project.path, 'assets', 'images');
+        
+        if (!await fileUtils.exists(imagesDir)) {
+          allResults.push({
+            projectName: projectConfig.project?.name || project.name,
+            issue: projectConfig.magazine?.issue || '',
+            projectPath: project.path,
+            skipped: true,
+            reason: '图片目录不存在',
+          });
+          continue;
+        }
+
+        const qualityRules = getQualityRules(options, projectConfig);
+        const images = await imageUtils.scanDirectory(imagesDir);
+        
+        if (images.length === 0) {
+          allResults.push({
+            projectName: projectConfig.project?.name || project.name,
+            issue: projectConfig.magazine?.issue || '',
+            projectPath: project.path,
+            total: 0,
+            valid: 0,
+            warnings: 0,
+            errors: 0,
+          });
+          continue;
+        }
+
+        const results = analyzeImages(images, projectConfig, qualityRules);
+        results.projectName = projectConfig.project?.name || project.name;
+        results.issue = projectConfig.magazine?.issue || '';
+        results.projectPath = project.path;
+        
+        allResults.push({
+          projectName: results.projectName,
+          issue: results.issue,
+          projectPath: results.projectPath,
+          total: results.total,
+          valid: results.valid.length,
+          warnings: results.warnings.length,
+          errors: results.errors.length,
+        });
+
+        Object.entries(results.issuesByCause).forEach(([causeKey, causeData]) => {
+          causeData.images.forEach(img => {
+            allIssues.push({
+              project: results.projectName,
+              issue: results.issue,
+              cause: causeData.name,
+              causeKey: causeKey,
+              fileName: img.name,
+              filePath: path.relative(project.path, img.path),
+              current: img.current,
+              required: img.required,
+            });
+          });
+        });
+
+        await saveScanResults(results, project.path);
+
+      } catch (e) {
+        allResults.push({
+          projectName: project.name,
+          projectPath: project.path,
+          skipped: true,
+          reason: e.message,
+        });
+      }
+    }
+
+    displayBatchScanResults(allResults, allIssues);
+    await saveBatchScanResults(allResults, allIssues, baseDir);
+
+    return { projects: allResults, issues: allIssues };
+
+  } catch (error) {
+    spinner.fail('批量扫描失败');
+    logger.error(error.message);
+    throw error;
+  }
+}
+
+function displayBatchScanResults(projectResults, allIssues) {
+  logger.section('多期扫描总览');
+
+  const Table = require('cli-table3');
+  const table = new Table({
+    head: ['刊期', '项目', '总数', '合格', '警告', '问题', '状态'],
+    colWidths: [12, 18, 8, 8, 8, 8, 12],
+  });
+
+  let totalImages = 0;
+  let totalValid = 0;
+  let totalWarnings = 0;
+  let totalErrors = 0;
+
+  projectResults.forEach(p => {
+    if (p.skipped) {
+      table.push([
+        p.issue || '—',
+        p.projectName.substring(0, 16),
+        '—', '—', '—', '—',
+        `! ${p.reason.substring(0, 8)}`,
+      ]);
+      return;
+    }
+
+    totalImages += p.total;
+    totalValid += p.valid;
+    totalWarnings += p.warnings;
+    totalErrors += p.errors;
+
+    let status;
+    if (p.errors > 0) status = '✗ 有问题';
+    else if (p.warnings > 0) status = '⚠ 警告';
+    else if (p.valid === p.total && p.total > 0) status = '✓ 全部合格';
+    else status = '◇ 无图片';
+
+    table.push([
+      p.issue || '—',
+      p.projectName.substring(0, 16),
+      p.total,
+      p.valid,
+      p.warnings,
+      p.errors,
+      status,
+    ]);
+  });
+
+  console.log(table.toString());
+
+  logger.section('不合格图片按原因汇总');
+
+  if (allIssues.length === 0) {
+    logger.success('所有项目均无不合格图片！');
+    return;
+  }
+
+  const issuesByCause = {};
+  allIssues.forEach(issue => {
+    if (!issuesByCause[issue.causeKey]) {
+      issuesByCause[issue.causeKey] = { name: issue.cause, count: 0, byProject: {} };
+    }
+    issuesByCause[issue.causeKey].count++;
+    const projKey = `${issue.issue || issue.project}`;
+    if (!issuesByCause[issue.causeKey].byProject[projKey]) {
+      issuesByCause[issue.causeKey].byProject[projKey] = 0;
+    }
+    issuesByCause[issue.causeKey].byProject[projKey]++;
+  });
+
+  const causeTable = new Table({
+    head: ['问题原因', '总数', '涉及刊期'],
+    colWidths: [25, 10, 60],
+  });
+
+  Object.entries(issuesByCause).forEach(([key, data]) => {
+    const projectBreakdown = Object.entries(data.byProject)
+      .map(([proj, cnt]) => `${proj}:${cnt}`)
+      .join(', ');
+    causeTable.push([data.name, data.count, projectBreakdown.substring(0, 55)]);
+  });
+
+  console.log(causeTable.toString());
+
+  console.log();
+  logger.info(`扫描项目总数: ${projectResults.length}`);
+  logger.info(`图片总计: ${totalImages} 张`);
+  logger.success(`合格: ${totalValid} 张`);
+  if (totalWarnings > 0) logger.warn(`警告: ${totalWarnings} 张`);
+  if (totalErrors > 0) logger.error(`问题: ${totalErrors} 张`);
+}
+
+async function saveBatchScanResults(projectResults, allIssues, baseDir) {
+  const jsonPath = path.join(baseDir, 'batch-scan-results.json');
+  
+  const output = {
+    generatedAt: new Date().toISOString(),
+    totalProjects: projectResults.length,
+    summary: {
+      totalImages: projectResults.reduce((s, p) => s + (p.total || 0), 0),
+      totalValid: projectResults.reduce((s, p) => s + (p.valid || 0), 0),
+      totalWarnings: projectResults.reduce((s, p) => s + (p.warnings || 0), 0),
+      totalErrors: projectResults.reduce((s, p) => s + (p.errors || 0), 0),
+    },
+    projects: projectResults,
+    issues: allIssues,
+  };
+
+  await fs.writeJson(jsonPath, output, { spaces: 2 });
+  logger.info(`多期扫描汇总已保存到: ${path.relative(process.cwd(), jsonPath)}`);
+
+  const csvPath = path.join(baseDir, 'batch-scan-issues.csv');
+  let csvContent = '刊期,项目,问题原因,文件名,相对路径,当前值,要求值\n';
+  
+  allIssues.forEach(issue => {
+    csvContent += `"${issue.issue || ''}","${issue.project}","${issue.cause}","${issue.fileName}","${issue.filePath}","${issue.current}","${issue.required}"\n`;
+  });
+
+  await fs.writeFile(csvPath, csvContent, 'utf8');
+  logger.info(`设计师问题总清单 (CSV) 已保存到: ${path.relative(process.cwd(), csvPath)}`);
+  logger.info('可直接将此 CSV 发给设计师按刊期补素材');
 }
 
 function getQualityRules(options, config) {

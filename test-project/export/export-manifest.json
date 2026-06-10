@@ -1,27 +1,30 @@
 {
-  "exportedAt": "2026-06-10T08:35:35.249Z",
+  "exportedAt": "2026-06-10T09:42:55.996Z",
+  "requestedFormats": [
+    "digital",
+    "web"
+  ],
   "summary": {
     "totalCovers": 4,
-    "totalExports": 12,
-    "successCount": 12,
+    "totalExports": 8,
+    "successCount": 8,
     "failedCount": 0,
+    "skippedCount": 0,
     "byType": {
       "digital": {
         "success": 4,
         "failed": 0,
-        "total": 4
-      },
-      "social_square": {
-        "success": 4,
-        "failed": 0,
+        "skipped": 0,
         "total": 4
       },
       "web": {
         "success": 4,
         "failed": 0,
+        "skipped": 0,
         "total": 4
       }
-    }
+    },
+    "completeCovers": 4
   },
   "covers": [
     {
@@ -29,12 +32,20 @@
       "source": "covers\\draft\\autumn-cover.jpg",
       "status": {
         "digital": true,
-        "social": true,
+        "social": null,
+        "print": null,
+        "web": true
+      },
+      "requestedCategories": {
+        "digital": true,
+        "social": false,
         "print": false,
         "web": true
       },
-      "successCount": 3,
+      "successCount": 2,
       "failedCount": 0,
+      "requestedCount": 2,
+      "isComplete": true,
       "exports": {
         "digital": {
           "success": true,
@@ -43,14 +54,6 @@
           "fileSize": "76.5 KB",
           "dpi": 300,
           "path": "export\\digital\\autumn-cover\\autumn-cover-digital.jpg"
-        },
-        "social_square": {
-          "success": true,
-          "name": "社交方图 (1080x1080)",
-          "size": "1080x1080",
-          "fileSize": "15.64 KB",
-          "dpi": 72,
-          "path": "export\\social\\autumn-cover\\autumn-cover-social_square.jpg"
         },
         "web": {
           "success": true,
@@ -67,12 +70,20 @@
       "source": "covers\\draft\\spring-cover.jpg",
       "status": {
         "digital": true,
-        "social": true,
+        "social": null,
+        "print": null,
+        "web": true
+      },
+      "requestedCategories": {
+        "digital": true,
+        "social": false,
         "print": false,
         "web": true
       },
-      "successCount": 3,
+      "successCount": 2,
       "failedCount": 0,
+      "requestedCount": 2,
+      "isComplete": true,
       "exports": {
         "digital": {
           "success": true,
@@ -81,14 +92,6 @@
           "fileSize": "93.69 KB",
           "dpi": 300,
           "path": "export\\digital\\spring-cover\\spring-cover-digital.jpg"
-        },
-        "social_square": {
-          "success": true,
-          "name": "社交方图 (1080x1080)",
-          "size": "1080x1080",
-          "fileSize": "17.64 KB",
-          "dpi": 72,
-          "path": "export\\social\\spring-cover\\spring-cover-social_square.jpg"
         },
         "web": {
           "success": true,
@@ -105,12 +108,20 @@
       "source": "covers\\draft\\summer-cover.jpg",
       "status": {
         "digital": true,
-        "social": true,
+        "social": null,
+        "print": null,
+        "web": true
+      },
+      "requestedCategories": {
+        "digital": true,
+        "social": false,
         "print": false,
         "web": true
       },
-      "successCount": 3,
+      "successCount": 2,
       "failedCount": 0,
+      "requestedCount": 2,
+      "isComplete": true,
       "exports": {
         "digital": {
           "success": true,
@@ -119,14 +130,6 @@
           "fileSize": "84.03 KB",
           "dpi": 300,
           "path": "export\\digital\\summer-cover\\summer-cover-digital.jpg"
-        },
-        "social_square": {
-          "success": true,
-          "name": "社交方图 (1080x1080)",
-          "size": "1080x1080",
-          "fileSize": "15.91 KB",
-          "dpi": 72,
-          "path": "export\\social\\summer-cover\\summer-cover-social_square.jpg"
         },
         "web": {
           "success": true,
@@ -143,12 +146,20 @@
       "source": "covers\\draft\\test-cover.jpg",
       "status": {
         "digital": true,
-        "social": true,
+        "social": null,
+        "print": null,
+        "web": true
+      },
+      "requestedCategories": {
+        "digital": true,
+        "social": false,
         "print": false,
         "web": true
       },
-      "successCount": 3,
+      "successCount": 2,
       "failedCount": 0,
+      "requestedCount": 2,
+      "isComplete": true,
       "exports": {
         "digital": {
           "success": true,
@@ -157,14 +168,6 @@
           "fileSize": "114.99 KB",
           "dpi": 300,
           "path": "export\\digital\\test-cover\\test-cover-digital.jpg"
-        },
-        "social_square": {
-          "success": true,
-          "name": "社交方图 (1080x1080)",
-          "size": "1080x1080",
-          "fileSize": "24.45 KB",
-          "dpi": 72,
-          "path": "export\\social\\test-cover\\test-cover-social_square.jpg"
         },
         "web": {
           "success": true,

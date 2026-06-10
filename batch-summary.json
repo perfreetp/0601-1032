@@ -1,5 +1,10 @@
 {
-  "generatedAt": "2026-06-10T08:37:41.707Z",
+  "generatedAt": "2026-06-10T09:54:53.183Z",
+  "filters": {
+    "filter": null,
+    "issue": null,
+    "sort": "status-desc"
+  },
   "totalProjects": 2,
   "summary": {
     "completed": 0,
@@ -8,52 +13,17 @@
     "critical": 1,
     "pending": 0,
     "totalImages": 1,
-    "totalExports": 15
+    "totalExports": 15,
+    "noActualExport": 1,
+    "missingImages": 1,
+    "emptyExportDirs": 1
   },
   "projects": [
-    {
-      "name": "春季时尚刊",
-      "issue": "2024-03",
-      "magazine": "Design Weekly",
-      "path": "D:\\trae-bz\\TraeProjects\\1032\\test-project",
-      "relativePath": "test-project",
-      "status": "active",
-      "createdAt": "2026-06-10T08:13:03.912Z",
-      "layout": "经典版式",
-      "theme": "暖色调",
-      "assets": {
-        "imageCount": 1,
-        "imageSize": 150482
-      },
-      "covers": {
-        "draftCount": 6,
-        "finalCount": 0
-      },
-      "export": {
-        "hasExport": true,
-        "exportedFiles": 15,
-        "byType": {
-          "digital": 5,
-          "web": 5,
-          "social": 5,
-          "print": 0,
-          "thumbnail": 0
-        }
-      },
-      "review": {
-        "criticalIssues": 1,
-        "warningIssues": 1,
-        "infoIssues": 17,
-        "hasReviewReport": true
-      },
-      "missingImages": false,
-      "overallStatus": "critical"
-    },
     {
       "name": "夏季时尚刊",
       "issue": "2024-06",
       "magazine": "Design Weekly",
-      "path": "D:\\trae-bz\\TraeProjects\\1032\\test-project-2",
+      "path": "d:\\trae-bz\\TraeProjects\\1032\\test-project-2",
       "relativePath": "test-project-2",
       "status": "active",
       "createdAt": "2026-06-10T08:37:08.584Z",
@@ -69,6 +39,7 @@
       },
       "export": {
         "hasExport": true,
+        "hasActualExport": false,
         "exportedFiles": 0,
         "byType": {
           "digital": 0,
@@ -76,7 +47,11 @@
           "social": 0,
           "print": 0,
           "thumbnail": 0
-        }
+        },
+        "byCover": [],
+        "hasDeliveryNote": false,
+        "hasManifest": false,
+        "completeCovers": 0
       },
       "review": {
         "criticalIssues": 0,
@@ -86,6 +61,98 @@
       },
       "missingImages": true,
       "overallStatus": "warning"
+    },
+    {
+      "name": "春季时尚刊",
+      "issue": "2024-03",
+      "magazine": "Design Weekly",
+      "path": "d:\\trae-bz\\TraeProjects\\1032\\test-project",
+      "relativePath": "test-project",
+      "status": "active",
+      "createdAt": "2026-06-10T08:13:03.912Z",
+      "layout": "经典版式",
+      "theme": "暖色调",
+      "assets": {
+        "imageCount": 1,
+        "imageSize": 150482
+      },
+      "covers": {
+        "draftCount": 6,
+        "finalCount": 0
+      },
+      "export": {
+        "hasExport": true,
+        "hasActualExport": true,
+        "exportedFiles": 15,
+        "byType": {
+          "digital": 5,
+          "web": 5,
+          "social": 5,
+          "print": 0,
+          "thumbnail": 0
+        },
+        "byCover": [
+          {
+            "name": "autumn-cover",
+            "isComplete": true,
+            "status": {
+              "digital": true,
+              "social": null,
+              "print": null,
+              "web": true
+            },
+            "successCount": 2,
+            "failedCount": 0
+          },
+          {
+            "name": "spring-cover",
+            "isComplete": true,
+            "status": {
+              "digital": true,
+              "social": null,
+              "print": null,
+              "web": true
+            },
+            "successCount": 2,
+            "failedCount": 0
+          },
+          {
+            "name": "summer-cover",
+            "isComplete": true,
+            "status": {
+              "digital": true,
+              "social": null,
+              "print": null,
+              "web": true
+            },
+            "successCount": 2,
+            "failedCount": 0
+          },
+          {
+            "name": "test-cover",
+            "isComplete": true,
+            "status": {
+              "digital": true,
+              "social": null,
+              "print": null,
+              "web": true
+            },
+            "successCount": 2,
+            "failedCount": 0
+          }
+        ],
+        "hasDeliveryNote": true,
+        "hasManifest": true,
+        "completeCovers": 4
+      },
+      "review": {
+        "criticalIssues": 1,
+        "warningIssues": 1,
+        "infoIssues": 17,
+        "hasReviewReport": true
+      },
+      "missingImages": false,
+      "overallStatus": "critical"
     }
   ]
 }

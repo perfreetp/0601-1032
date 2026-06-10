@@ -44,7 +44,7 @@ program
 program
   .command('scan')
   .description('扫描图片素材，检查尺寸和清晰度')
-  .option('-d, --dir <dir>', '图片目录')
+  .option('-d, --dir <dir>', '图片目录 (批量模式下为扫描根目录)')
   .option('--min-width <width>', '最低宽度 (px)')
   .option('--min-height <height>', '最低高度 (px)')
   .option('--dpi <dpi>', '目标 DPI')
@@ -52,6 +52,7 @@ program
   .option('--max-size <mb>', '最大文件大小 (MB)')
   .option('--sharpness <level>', '最低清晰度: 模糊/一般/清晰')
   .option('--ratio-tolerance <ratio>', '比例容差 (0-1)')
+  .option('-b, --batch', '批量扫描多期项目并汇总问题')
   .action(async (options) => {
     try {
       await scan(options);
@@ -138,6 +139,9 @@ program
   .description('批量刊期清单 - 汇总多期项目状态')
   .option('-d, --dir <dir>', '扫描目录', '.')
   .option('-o, --output <output>', '导出汇总 JSON 文件路径')
+  .option('-f, --filter <filter>', '过滤: missing-images|no-export|incomplete|problems|active')
+  .option('-i, --issue <issue>', '按刊期名称/编号筛选')
+  .option('-s, --sort <sort>', '排序: name|issue|status|status-desc|export|images|created', 'name')
   .action(async (options) => {
     try {
       await batch(options);
@@ -154,26 +158,38 @@ ${chalk.yellow.bold('使用示例:')}
   ${chalk.green('# 初始化新项目')}
   cover init --name "春季刊" --issue "2024-03"
 
-  ${chalk.green('# 扫描图片素材')}
-  cover scan
+  ${chalk.green('# 扫描图片素材 (单期)')}
+  cover scan --min-width 1600 --dpi 300
+
+  ${chalk.green('# 批量扫描多期封面项目')}
+  cover scan --batch --dir ./magazines
 
   ${chalk.green('# 生成封面布局')}
   cover layout --template modern
 
-  ${chalk.green('# 从图片提取配色')}
+  ${chalk.green('# 从图片提取配色 (含品牌色匹配)')}
   cover palette --image cover-photo.jpg
 
   ${chalk.green('# 字体预览')}
   cover type --preview
 
-  ${chalk.green('# 导出多尺寸封面')}
-  cover export --formats digital,social_square,print_proof
+  ${chalk.green('# 导出完整交付包 (含交付说明)')}
+  cover export --formats all
+
+  ${chalk.green('# 仅导出电子刊和社交图 (打印校样不计入完成)')}
+  cover export --formats digital,social_square,social_story
 
   ${chalk.green('# 审查封面清单')}
   cover review
 
-  ${chalk.green('# 批量汇总多期项目')}
+  ${chalk.green('# 批量汇总所有项目')}
   cover batch --dir ./magazines
+
+  ${chalk.green('# 仅看缺图项目，按状态排序')}
+  cover batch --dir ./magazines --filter missing-images --sort status
+
+  ${chalk.green('# 仅看未真正产出文件的项目')}
+  cover batch --dir ./magazines --filter no-export
 `);
 
 program.parse(process.argv);

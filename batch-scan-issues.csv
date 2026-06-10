@@ -1,0 +1,3 @@
+刊期,项目,问题原因,文件名,相对路径,当前值,要求值
+"2024-03","春季时尚刊","清晰度不足","test-cover.jpg","assets\images\test-cover.jpg","模糊","一般"
+"2024-03","春季时尚刊","DPI 不足","test-cover.jpg","assets\images\test-cover.jpg","72 DPI","300 DPI"
